@@ -61,6 +61,7 @@ body.ih-split{padding:0 0 64px}
   .ih-pane{padding:16px}
 }
 </style>
+<script src="/portal/ih-mail.js"></script>
 </head>
 <body>
 <nav class="ih-topbar" aria-label="IELTS Harper">
@@ -513,7 +514,6 @@ function submitAll(){
 
   const submittedAt = new Date().toLocaleString();
   const formData = new FormData();
-  formData.append("access_key", "8657478a-0a29-474e-af86-8e7b33d4cf56");
   formData.append("subject", "IELTS Matching Information Results - " + name);
   formData.append("Student Name", name);
   formData.append("Class", classVal);
@@ -521,7 +521,7 @@ function submitAll(){
   formData.append("Submitted At", submittedAt);
   formData.append("Answer Details", detailLines.join("\n"));
 
-  fetch("https://api.web3forms.com/submit", {
+  ihMail({
     method: "POST",
     body: formData
   }).then(res => res.json()).then(data => {
