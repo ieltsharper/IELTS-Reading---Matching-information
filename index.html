@@ -441,8 +441,8 @@ This practice set contains 5 Matching Information exercises with a total of 65 q
 </div>
 
 <div class="btn-row">
-<button id="submitBtn" onclick="submitAll()">Submit Answers</button>
-<button id="resetBtn" onclick="resetAll()">Try Again</button>
+<button id="submitBtn" onclick="askSubmit(event)">Submit Answers</button>
+<button id="resetBtn" onclick="askReset(event)">Try Again</button>
 </div>
 
 <div id="scoreBox"></div>
@@ -554,6 +554,20 @@ function resetAll(){
   document.getElementById('scoreBox').style.display = "none";
   document.getElementById('emailStatus').style.display = "none";
   window.scrollTo(0,0);
+}
+</script>
+<script>
+/* Asked on the buttons only: submitAll() is also called by ih-practice.js for the teacher's look back. */
+function askSubmit(ev) {
+  var fields = Object.keys(answers).map(function (k) { return document.getElementById("sel_" + k) || document.getElementById("inp_" + k); }).filter(Boolean);
+  var done = fields.filter(function (f) { return f.value.trim(); }).length;
+  var named = document.getElementById("studentName").value.trim();
+  if (named && done < fields.length && !confirm("You answered " + done + " of " + fields.length + ". Submit all exercises?")) { ev.stopImmediatePropagation(); return; }
+  submitAll();
+}
+function askReset(ev) {
+  if (!confirm("Try again? This clears your answers and marks in all exercises.")) { ev.stopImmediatePropagation(); return; }
+  resetAll();
 }
 </script>
 <!-- Highlight and Note (same tool as the Reading Mock Test) -->
